@@ -179,9 +179,9 @@ exports.createTask = async (req, res) => {
       organization = organizationId;
     }
 
-    if (!organization) {
-      return res.status(400).json({ message: "Organization is required" });
-    }
+    // if (!organization) {
+    //   return res.status(400).json({ message: "Organization is required" });
+    // }
 
     // Visibility security
     if (req.user.role === "member" && visibility === "SUPERADMIN") {

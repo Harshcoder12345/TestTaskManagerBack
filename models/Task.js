@@ -24,7 +24,6 @@ const taskSchema = new mongoose.Schema(
     organization: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Organization",
-      required: true,
     },
     status: {
       type: String,

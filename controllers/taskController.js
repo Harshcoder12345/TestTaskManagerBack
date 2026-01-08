@@ -92,65 +92,6 @@ exports.getTask = async (req, res) => {
   }
 };
 
-// @route   POST /api/tasks
-// @desc    Create task
-// @access  Private
-// exports.createTask = async (req, res) => {
-//   try {
-//     const errors = validationResult(req);
-//     if (!errors.isEmpty()) {
-//       return res.status(400).json({ errors: errors.array() });
-//     }
-
-//     const { title, description, assignedTo, estimatedTime, organizationId } = req.body;
-
-//     let organization = req.user.organization;
-
-//     // Super Admin can create tasks for any organization
-//     if (req.user.role === 'superadmin' && organizationId) {
-//       const org = await Organization.findById(organizationId);
-//       if (!org) {
-//         return res.status(404).json({ message: 'Organization not found' });
-//       }
-//       organization = organizationId;
-//     }
-
-//     // Organization and Member must use their own organization
-//     if (!organization) {
-//       return res.status(400).json({ message: 'Organization is required' });
-//     }
-
-//     // Verify assignedTo user if provided
-//     if (assignedTo) {
-//       const assignedUser = await User.findById(assignedTo);
-//       if (!assignedUser) {
-//         return res.status(404).json({ message: 'Assigned user not found' });
-//       }
-//       if (assignedUser.organization?.toString() !== organization.toString()) {
-//         return res.status(400).json({ message: 'User must belong to the same organization' });
-//       }
-//     }
-
-//     const task = new Task({
-//       title,
-//       description,
-//       createdBy: req.user._id,
-//       assignedTo: assignedTo || null,
-//       organization,
-//       estimatedTime: estimatedTime || 0
-//     });
-
-//     await task.save();
-//     await task.populate('createdBy', 'username email');
-//     await task.populate('assignedTo', 'username email');
-//     await task.populate('organization', 'name email');
-
-//     res.status(201).json(task);
-//   } catch (error) {
-//     console.error(error);
-//     res.status(500).json({ message: 'Server error' });
-//   }
-// };
 
 exports.createTask = async (req, res) => {
   try {
@@ -179,9 +120,6 @@ exports.createTask = async (req, res) => {
       organization = organizationId;
     }
 
-    // if (!organization) {
-    //   return res.status(400).json({ message: "Organization is required" });
-    // }
 
     // Visibility security
     if (req.user.role === "member" && visibility === "SUPERADMIN") {

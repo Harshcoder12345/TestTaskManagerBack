@@ -16,7 +16,7 @@ const User = require("../models/User");
     const superAdmin = new User({
       email: "superadmin@gmail.com",
       password: "superadmin",
-      username: "aryan",
+      username: "admin",
       role: "superadmin",
       isActive: true,
     });
